@@ -30,9 +30,9 @@ public class TelegramBotEcho {
     }
 
 
-    public List<Update> getUpdates() throws IOException, InterruptedException {
+    public List<Update> getUpdates(int offset) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(API_BASE+token+"/getUpdates"))
+                .uri(URI.create(API_BASE+token+"/getUpdates?offset="+offset))
                 .GET()
                 .build();
 

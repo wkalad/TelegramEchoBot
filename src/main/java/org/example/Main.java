@@ -10,14 +10,16 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
 
-        String token = "7535808063:AAFpLYeYJC9RTVRlNhlTWB2yVqOQYU-V7iM";
+        String token = System.getenv("BOT_ECHO_KEY");
 
         TelegramBotEcho bot = new TelegramBotEcho(token);
 
+        final int[] updateId = new int[1];
+        updateId[0] = 0;
 
-        bot.getUpdates().forEach(n -> {
+        bot.getUpdates(updateId[0]).forEach(n -> {
             try {
-                processMessage(bot, n);
+                updateId[0] = processMessage(bot, n);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             } catch (InterruptedException e) {
@@ -26,12 +28,15 @@ public class Main {
         });
 
 
+
+
     }
 
-    private static String processMessage(TelegramBotEcho bot, Update n) throws IOException, InterruptedException {
+    private static int processMessage(TelegramBotEcho bot, Update n) throws IOException, InterruptedException {
+
         bot.sendMessage(n.message().text(), String.valueOf(n.message().chat().id()));
 
-        return n.message().text();
+        return n.update_id();
 
     }
 }
