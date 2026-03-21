@@ -47,7 +47,7 @@ public class Main {
 
     private static int processMessage(TelegramBotEcho bot, Update n) throws IOException, InterruptedException {
 
-        if(n.message().text() instanceof String){
+        if(n.message().text() != null){
             bot.sendMessage(n.message().text(), String.valueOf(n.message().chat().id()));
         }
 
