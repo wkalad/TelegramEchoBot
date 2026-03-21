@@ -26,6 +26,19 @@ public class Main {
                 throw new RuntimeException(e);
             }
         });
+        boolean running = true;
+
+        while(true){
+            bot.getUpdates(updateId[0]+1).forEach(n -> {
+                try {
+                    updateId[0] = processMessage(bot, n);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
 
 
 
@@ -34,7 +47,9 @@ public class Main {
 
     private static int processMessage(TelegramBotEcho bot, Update n) throws IOException, InterruptedException {
 
-        bot.sendMessage(n.message().text(), String.valueOf(n.message().chat().id()));
+        if(n.message().text() instanceof String){
+            bot.sendMessage(n.message().text(), String.valueOf(n.message().chat().id()));
+        }
 
         return n.update_id();
 
